@@ -6,7 +6,7 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, Sid
 import { type NavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
 import * as LucideIcons from 'lucide-vue-next';
-import { House, LifeBuoy } from 'lucide-vue-next';
+import { BookOpen, House, LifeBuoy } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
 
 const page = usePage();
@@ -32,6 +32,12 @@ permissions.forEach((permission: any) => {
         mainNavItems.push({ title: permission.sidebar_name, href: '/' + permission.route_name, icon: IconComponent });
     }
 });
+
+// El manual de Nutrición está abierto a todos, pero solo se lista a quien usa alguno de sus módulos.
+const nutritionRoutes = ['food', 'food/structure-menu', 'cycles', 'planning', 'purchase-orders'];
+if (permissions.some((permission: any) => nutritionRoutes.includes(permission.route_name))) {
+    mainNavItems.push({ title: 'Manual Nutrición', href: '/manual/nutricion', icon: BookOpen });
+}
 
 mainNavItems.push(supportNavItem);
 

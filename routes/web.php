@@ -74,6 +74,10 @@ Route::middleware(['auth', 'verified', 'check.permission'])->group(function () {
     // Dashboard
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Manual de usuario del área de Nutrición. El segmento `manual` no tiene fila en
+    // `permissions`, así que queda abierto a todo usuario autenticado (es solo documentación).
+    Route::get('manual/nutricion', fn () => Inertia::render('manual/Nutricion'))->name('manual.nutricion');
+
     // ========================================================================
     // GESTIÓN DE USUARIOS Y PERMISOS
     // ========================================================================
